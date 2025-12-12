@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUSCLE_GROWTH_PROTOCOL // V1.0</title>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #111;
+            --primary-neon: #00ff41; /* 骇客绿 */
+            --secondary-neon: #00f3ff; /* 赛博蓝 */
+            --alert-neon: #ff0055; /* 警告红 */
+            --text-main: #e0e0e0;
+            --text-dim: #666;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 20px;
+            background-image: 
+                linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- 头部 HUD --- */
+        header {
+            border-bottom: 2px solid var(--primary-neon);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            margin: 0;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px var(--primary-neon);
+            font-size: 24px;
+        }
+
+        .status-badge {
+            background: rgba(0, 255, 65, 0.1);
+            border: 1px solid var(--primary-neon);
+            padding: 5px 15px;
+            font-size: 12px;
+            color: var(--primary-neon);
+        }
+
+        /* --- 方案卡片网格 --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #333;
+            padding: 20px;
+            position: relative;
+            transition: all 0.3s ease;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 90% 100%, 0 100%);
+        }
+
+        .card:hover {
+            border-color: var(--secondary-neon);
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed #444;
+            padding-bottom: 10px;
+        }
+
+        .card-title {
+            font-weight: bold;
+            color: var(--secondary-neon);
+            font-size: 18px;
+        }
+
+        .difficulty {
+            font-size: 12px;
+            padding: 2px 8px;
+            background: #222;
+        }
+
+        .content-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .content-list li {
+            margin-bottom: 10px;
+            padding-left: 15px;
+            position: relative;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .content-list li::before {
+            content: ">";
+            position: absolute;
+            left: 0;
+            color: var(--primary-neon);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--primary-neon);
+            color: var(--primary-neon);
+            padding: 10px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-neon);
+            color: #000;
+        }
+
+        /* --- 故障排查区 --- */
+        .debug-section {
+            margin-top: 50px;
+            border: 1px solid var(--alert-neon);
+            background: rgba(255, 0, 85, 0.05);
+            padding: 20px;
+        }
+
+        .debug-title {
+            color: var(--alert-neon);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .debug-log {
+            font-size: 13px;
+            color: #ff8fa3;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div>
+                <h1>Protein_Injection_Protocol</h1>
+                <small>TARGET: MUSCLE HYPERTROPHY // USER: AGENT_01</small>
+            </div>
+            <div class="status-badge">SYSTEM: ONLINE</div>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">PLAN_A: 湿腌法</span>
+                    <span class="difficulty" style="color: cyan;">EASY</span>
+                </div>
+                <div style="margin-bottom:10px; color:#888;">// 适合: 批量备餐 (Batch Cooking)</div>
+                <ul class="content-list">
+                    <li><strong>原理:</strong> 盐水渗透压锁水。</li>
+                    <li><strong>配方:</strong> 500g肉 + 500ml水 + 15g盐。</li>
+                    <li><strong>操作:</strong> 浸泡冷藏 4小时+。</li>
+                    <li><strong>结果:</strong> 容错率MAX，随便煮都不老。</li>
+                </ul>
+                <button class="btn" onclick="alert('方案A已选定：今晚把肉泡上，明天吃。')">SELECT PROTOCOL</button>
+            </div>
+
+            <div class="card" style="border-color: var(--primary-neon);">
+                <div class="card-header">
+                    <span class="card-title">PLAN_B: 上浆法</span>
+                    <span class="difficulty" style="color: orange;">RECOMMENDED</span>
+                </div>
+                <div style="margin-bottom:10px; color:#888;">// 适合: 快速晚餐 (Quick Dinner)</div>
+                <ul class="content-list">
+                    <li><strong>原理:</strong> 淀粉保护膜隔热。</li>
+                    <li><strong>核心:</strong> 蝴蝶切薄片 + 淀粉/生抽/蚝油。</li>
+                    <li><strong>操作:</strong> 腌15分钟 -> 大火快煎(每面2分钟)。</li>
+                    <li><strong>关键:</strong> 出锅静置3分钟回汁。</li>
+                </ul>
+                <button class="btn" style="background:var(--primary-neon); color:black;" onclick="alert('方案B已激活：请立即前往厨房解冻鸡胸肉！')">EXECUTE NOW</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">PLAN_C: 水浴法</span>
+                    <span class="difficulty" style="color: cyan;">LAZY</span>
+                </div>
+                <div style="margin-bottom:10px; color:#888;">// 适合: 沙拉/手撕鸡</div>
+                <ul class="content-list">
+                    <li><strong>原理:</strong> 低温慢煮 (Sous-vide Lite)。</li>
+                    <li><strong>操作:</strong> 水烧开 -> 下肉 -> 关火盖盖。</li>
+                    <li><strong>等待:</strong> 焖 15-20 分钟。</li>
+                    <li><strong>注意:</strong> 必须完全解冻，水量要足。</li>
+                </ul>
+                <button class="btn" onclick="alert('方案C已选定：适合不想吸油烟的时候。')">SELECT PROTOCOL</button>
+            </div>
+        </div>
+
+        <div class="debug-section">
+            <h3 class="debug-title">⚠️ DEBUG_CONSOLE (常见错误)</h3>
+            <div class="debug-log">
+                <p>> ERROR: Texture == "Wood" (口感像木头)</p>
+                <p>&nbsp;&nbsp;└─ CAUSE: 煮太久了。中心变白即熟，多煮1分钟老10分。</p>
+                <p>> ERROR: Interior == "Raw" (夹生)</p>
+                <p>&nbsp;&nbsp;└─ FIX: 肉太厚。请执行 [蝴蝶切] 算法，或切丁。</p>
+                <p>> ERROR: Flavor == "Fishy" (腥味)</p>
+                <p>&nbsp;&nbsp;└─ FIX: 腌制时注入 [姜片] 或 [柠檬汁] 补丁。</p>
+            </div>
+        </div>
+
+        <footer style="margin-top: 40px; text-align: center; font-size: 12px; color: #444;">
+            Rendered by Gemini Agent // Ver 2.0 // Stay Hungry, Stay Foolish
+        </footer>
+    </div>
+
+</body>
+</html>
